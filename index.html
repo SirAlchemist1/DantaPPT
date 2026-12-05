@@ -975,7 +975,7 @@ function go(n,dir){ n=Math.max(0,Math.min(slides.length-1,n)); if(n===cur) retur
   const sl=slides[n]; sl.classList.toggle('back',dir<0); void sl.offsetWidth; sl.classList.add('on'); sl.classList.remove('back');
   cur=n; prog.style.width=((n+1)/slides.length*100)+'%';
   const fin=REDUCED; steps(sl,fin); scenes[sl.id]&&scenes[sl.id](fin);
-  history.replaceState(null,'','#'+(n+1)); renderNotes(); }
+  history.replaceState(null,'','#'+n); renderNotes(); }
 function replay(){const n=cur;cur=-1;go(n,0);}
 
 if(PRINT){ document.body.classList.add('print'); slides.forEach(sl=>{steps(sl,true);scenes[sl.id]&&scenes[sl.id](true);});
@@ -994,8 +994,9 @@ addEventListener('keydown',e=>{const k=e.key;
   else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
 });
 $('viewport').addEventListener('click',e=>{ if(e.target.closest('.ui')) return; go(e.clientX>innerWidth/2?cur+1:cur-1,e.clientX>innerWidth/2?1:-1);});
-const start=parseInt(location.hash.slice(1))||1;
-document.fonts.ready.then(()=>go(start-1,1));
+const start=parseInt(location.hash.slice(1),10);
+const idx=Number.isFinite(start)?Math.max(0,Math.min(slides.length-1,start)):0;
+document.fonts.ready.then(()=>go(idx,1));
 })();
 </script>
 </body>
